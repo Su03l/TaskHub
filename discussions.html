@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النقاشات - TaskHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/discussions.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-tasks"></i>
+                <span>TaskHub</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link" data-title="الرئيسية">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="projects.html" class="nav-link" data-title="المشاريع">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>المشاريع</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tasks.html" class="nav-link" data-title="المهام">
+                        <i class="fas fa-tasks"></i>
+                        <span>المهام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link" data-title="التقويم">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>التقويم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link" data-title="الفريق">
+                        <i class="fas fa-users"></i>
+                        <span>الفريق</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="files.html" class="nav-link" data-title="الملفات">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الملفات</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="discussions.html" class="nav-link" data-title="النقاشات">
+                        <i class="fas fa-comments"></i>
+                        <span>النقاشات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link" data-title="التقارير">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+                <div class="user-details">
+                    <h4>أحمد محمد</h4>
+                    <p>طالب</p>
+                </div>
+                <div class="user-dropdown">
+                    <button class="btn-icon dropdown-toggle" id="userDropdownToggle" title="خيارات المستخدم">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            الملف الشخصي
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1>النقاشات</h1>
+                    <p>مناقشات وتعليقات الفريق</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" title="الإشعارات">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="btn btn-primary" id="newDiscussionBtn">
+                    <i class="fas fa-plus"></i>
+                    نقاش جديد
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Discussions Filters -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>النقاشات</h2>
+                    <div class="discussions-filters">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">جميع النقاشات</button>
+                            <button class="filter-btn" data-filter="general">عامة</button>
+                            <button class="filter-btn" data-filter="project">مشاريع</button>
+                            <button class="filter-btn" data-filter="task">مهام</button>
+                            <button class="filter-btn" data-filter="announcement">إعلانات</button>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="البحث في النقاشات...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussions List -->
+                <div class="discussions-list">
+                    <!-- Discussion Item 1 -->
+                    <div class="discussion-item" data-category="project" data-discussion-id="1">
+                        <div class="discussion-header">
+                            <div class="discussion-author">
+                                <img src="https://via.placeholder.com/40" alt="أحمد محمد" class="author-avatar">
+                                <div class="author-info">
+                                    <h3>أحمد محمد</h3>
+                                    <span class="discussion-date">منذ ساعتين</span>
+                                </div>
+                            </div>
+                            <div class="discussion-category project">مشروع</div>
+                        </div>
+                        <div class="discussion-content">
+                            <h2>تحديثات نظام إدارة المكتبة</h2>
+                            <p>مرحباً بالجميع، أود مشاركة التحديثات الأخيرة في مشروع نظام إدارة المكتبة. لقد انتهينا من تطوير واجهة المستخدم الأساسية ونحتاج إلى مراجعة التصميم قبل المتابعة.</p>
+                            <div class="discussion-tags">
+                                <span class="tag">تصميم</span>
+                                <span class="tag">واجهة المستخدم</span>
+                                <span class="tag">مراجعة</span>
+                            </div>
+                        </div>
+                        <div class="discussion-footer">
+                            <div class="discussion-stats">
+                                <span class="stat">
+                                    <i class="fas fa-comment"></i>
+                                    8 ردود
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-eye"></i>
+                                    24 مشاهدة
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-heart"></i>
+                                    5 إعجابات
+                                </span>
+                            </div>
+                            <div class="discussion-actions">
+                                <button class="action-btn" title="رد">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                                <button class="action-btn" title="إعجاب">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="action-btn" title="مشاركة">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion Item 2 -->
+                    <div class="discussion-item" data-category="task" data-discussion-id="2">
+                        <div class="discussion-header">
+                            <div class="discussion-author">
+                                <img src="https://via.placeholder.com/40" alt="سارة أحمد" class="author-avatar">
+                                <div class="author-info">
+                                    <h3>سارة أحمد</h3>
+                                    <span class="discussion-date">منذ 4 ساعات</span>
+                                </div>
+                            </div>
+                            <div class="discussion-category task">مهمة</div>
+                        </div>
+                        <div class="discussion-content">
+                            <h2>مشكلة في قاعدة البيانات</h2>
+                            <p>واجهت مشكلة في قاعدة البيانات أثناء تطوير نظام إدارة المكتبة. يبدو أن هناك مشكلة في العلاقات بين الجداول. هل يمكن لأحد مساعدتي في حل هذه المشكلة؟</p>
+                            <div class="discussion-tags">
+                                <span class="tag">قاعدة البيانات</span>
+                                <span class="tag">مشكلة</span>
+                                <span class="tag">مساعدة</span>
+                            </div>
+                        </div>
+                        <div class="discussion-footer">
+                            <div class="discussion-stats">
+                                <span class="stat">
+                                    <i class="fas fa-comment"></i>
+                                    12 رد
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-eye"></i>
+                                    31 مشاهدة
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-heart"></i>
+                                    3 إعجابات
+                                </span>
+                            </div>
+                            <div class="discussion-actions">
+                                <button class="action-btn" title="رد">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                                <button class="action-btn" title="إعجاب">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="action-btn" title="مشاركة">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion Item 3 -->
+                    <div class="discussion-item" data-category="announcement" data-discussion-id="3">
+                        <div class="discussion-header">
+                            <div class="discussion-author">
+                                <img src="https://via.placeholder.com/40" alt="د. فاطمة حسن" class="author-avatar">
+                                <div class="author-info">
+                                    <h3>د. فاطمة حسن</h3>
+                                    <span class="discussion-date">منذ يوم</span>
+                                </div>
+                            </div>
+                            <div class="discussion-category announcement">إعلان</div>
+                        </div>
+                        <div class="discussion-content">
+                            <h2>موعد تسليم المشاريع النهائية</h2>
+                            <p>تذكير مهم: الموعد النهائي لتسليم المشاريع النهائية هو 25 ديسمبر 2024. يرجى التأكد من إكمال جميع المتطلبات وإرسال المشروع في الوقت المحدد.</p>
+                            <div class="discussion-tags">
+                                <span class="tag">موعد نهائي</span>
+                                <span class="tag">مهم</span>
+                                <span class="tag">تذكير</span>
+                            </div>
+                        </div>
+                        <div class="discussion-footer">
+                            <div class="discussion-stats">
+                                <span class="stat">
+                                    <i class="fas fa-comment"></i>
+                                    5 ردود
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-eye"></i>
+                                    45 مشاهدة
+                                </span>
+                                <span class="stat">
+                                    <i class="fas fa-heart"></i>
+                                    15 إعجاب
+                                </span>
+                            </div>
+                            <div class="discussion-actions">
+                                <button class="action-btn" title="رد">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                                <button class="action-btn" title="إعجاب">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="action-btn" title="مشاركة">
+                                    <i class="fas fa-share"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Discussion Modal -->
+    <div class="modal" id="newDiscussionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>نقاش جديد</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="newDiscussionForm">
+                <div class="form-group">
+                    <label for="discussionTitle">عنوان النقاش</label>
+                    <input type="text" id="discussionTitle" name="discussionTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="discussionCategory">فئة النقاش</label>
+                    <select id="discussionCategory" name="discussionCategory" required>
+                        <option value="">اختر الفئة</option>
+                        <option value="general">عامة</option>
+                        <option value="project">مشاريع</option>
+                        <option value="task">مهام</option>
+                        <option value="announcement">إعلانات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="discussionContent">محتوى النقاش</label>
+                    <textarea id="discussionContent" name="discussionContent" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="discussionTags">العلامات (اختياري)</label>
+                    <input type="text" id="discussionTags" name="discussionTags" placeholder="أدخل العلامات مفصولة بفواصل...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAdd">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إنشاء النقاش</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Discussion Chat Modal -->
+    <div class="modal" id="discussionChatModal">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <h2 id="chatDiscussionTitle">عنوان النقاش</h2>
+                        <span id="chatDiscussionCategory" class="discussion-category">فئة</span>
+                    </div>
+                    <button class="modal-close" id="closeChatModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <div class="chat-attachments">
+                            <button class="attachment-btn" id="fileAttachmentBtn" title="إرفاق ملف">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button class="attachment-btn" id="imageAttachmentBtn" title="إرفاق صورة">
+                                <i class="fas fa-image"></i>
+                            </button>
+                        </div>
+                        <div class="chat-input-area">
+                            <textarea id="chatMessageInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+                            <button class="send-btn" id="sendMessageBtn" title="إرسال">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chat-typing" id="chatTyping" style="display: none;">
+                        <span>جاري الكتابة...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="fileUploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إرفاق ملف</h2>
+                <button class="modal-close" id="closeFileUploadModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="file-upload-content">
+                <div class="file-upload-area" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>اسحب وأفلت الملفات هنا أو انقر للاختيار</p>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.zip,.rar,.jpg,.jpeg,.png,.gif" style="display: none;">
+                </div>
+                <div class="file-preview" id="filePreview"></div>
+                <div class="upload-actions">
+                    <button class="btn btn-secondary" id="cancelUpload">إلغاء</button>
+                    <button class="btn btn-primary" id="uploadFiles">رفع الملفات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/discussions.js"></script>
+</body>
+</html>

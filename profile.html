@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البروفايل - TaskHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-tasks"></i>
+                <span>TaskHub</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link" data-title="الرئيسية">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="projects.html" class="nav-link" data-title="المشاريع">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>المشاريع</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tasks.html" class="nav-link" data-title="المهام">
+                        <i class="fas fa-tasks"></i>
+                        <span>المهام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link" data-title="التقويم">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>التقويم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link" data-title="الفريق">
+                        <i class="fas fa-users"></i>
+                        <span>الفريق</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="files.html" class="nav-link" data-title="الملفات">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الملفات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="discussions.html" class="nav-link" data-title="النقاشات">
+                        <i class="fas fa-comments"></i>
+                        <span>النقاشات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link" data-title="التقارير">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+                <div class="user-details">
+                    <h4>أحمد محمد</h4>
+                    <p>طالب</p>
+                </div>
+                <div class="user-dropdown">
+                    <button class="btn-icon dropdown-toggle" id="userDropdownToggle" title="خيارات المستخدم">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            الملف الشخصي
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1>البروفايل</h1>
+                    <p>إدارة معلوماتك الشخصية والإعدادات</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" title="الإشعارات">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="btn btn-primary" id="saveProfileBtn">
+                    <i class="fas fa-save"></i>
+                    حفظ التغييرات
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Profile Header -->
+            <div class="dashboard-section">
+                <div class="profile-header">
+                    <div class="profile-cover">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/180" alt="أحمد محمد">
+                        </div>
+                        <div class="avatar-edit-container">
+                            <button class="avatar-edit" id="editAvatarBtn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <div class="avatar-dropdown" id="avatarDropdown">
+                                <div class="avatar-dropdown-item" id="changeAvatarOption">
+                                    <i class="fas fa-upload"></i>
+                                    <span>تغيير الصورة</span>
+                                </div>
+                                <div class="avatar-dropdown-item" id="viewAvatarOption">
+                                    <i class="fas fa-eye"></i>
+                                    <span>عرض الصورة</span>
+                                </div>
+                                <div class="avatar-dropdown-item" id="downloadAvatarOption">
+                                    <i class="fas fa-download"></i>
+                                    <span>تحميل الصورة</span>
+                                </div>
+                                <div class="avatar-dropdown-item danger" id="deleteAvatarOption">
+                                    <i class="fas fa-trash"></i>
+                                    <span>حذف الصورة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <h2>أحمد محمد</h2>
+                        <p class="profile-title">طالب - مطور واجهات المستخدم</p>
+                        <p class="profile-bio">مطور متحمس للتقنيات الحديثة، أعمل على تطوير واجهات المستخدم وتجربة المستخدم. أحب التعلم والعمل الجماعي.</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">المشاريع</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">المهام المكتملة</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">معدل الإنجاز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Navigation -->
+            <div class="dashboard-section">
+                <nav class="profile-nav">
+                    <a href="#personal" class="profile-nav-link active" data-section="personal">
+                        <i class="fas fa-user"></i>
+                        المعلومات الشخصية
+                    </a>
+                    <a href="#edit" class="profile-nav-link" data-section="edit">
+                        <i class="fas fa-edit"></i>
+                        تعديل المعلومات الشخصية
+                    </a>
+                    <a href="#password" class="profile-nav-link" data-section="password">
+                        <i class="fas fa-key"></i>
+                        تغيير كلمة المرور
+                    </a>
+                    <a href="#settings" class="profile-nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        إعدادات الحساب
+                    </a>
+                    <a href="#privacy" class="profile-nav-link" data-section="privacy">
+                        <i class="fas fa-shield-alt"></i>
+                        الخصوصية والأمان
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Profile Content Sections -->
+            <div class="dashboard-section">
+                <!-- Personal Information Section -->
+                <div class="profile-section active" id="personal">
+                    <div class="section-header">
+                        <h3>المعلومات الشخصية</h3>
+                        <p>عرض وإدارة معلوماتك الشخصية الأساسية</p>
+                    </div>
+                    <div class="profile-form personal-info-form">
+                                                 <div class="form-section">
+                             <h4>المعلومات الأساسية</h4>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label>الاسم الكامل</label>
+                                     <div class="readonly-input">أحمد محمد</div>
+                                 </div>
+                                 <div class="form-group">
+                                     <label>البريد الإلكتروني</label>
+                                     <div class="readonly-input">ahmed@example.com</div>
+                                 </div>
+                             </div>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label>رقم الهاتف</label>
+                                     <div class="readonly-input">+966 50 123 4567</div>
+                                 </div>
+                                 <div class="form-group">
+                                     <label>التاريخ الميلادي</label>
+                                     <div class="readonly-input">15 مارس 1998</div>
+                                 </div>
+                             </div>
+                         </div>
+
+                         <div class="form-section">
+                             <h4>المعلومات المهنية</h4>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label>المسمى الوظيفي</label>
+                                     <div class="readonly-input">مطور واجهات المستخدم</div>
+                                 </div>
+                                 <div class="form-group">
+                                     <label>القسم</label>
+                                     <div class="readonly-input">تطوير البرمجيات</div>
+                                 </div>
+                             </div>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label>المدينة</label>
+                                     <div class="readonly-input">الرياض، المملكة العربية السعودية</div>
+                                 </div>
+                                 <div class="form-group">
+                                     <label>المؤهل العلمي</label>
+                                     <div class="readonly-input">بكالوريوس علوم الحاسب</div>
+                                 </div>
+                             </div>
+                             <div class="form-group">
+                                 <label>نبذة شخصية</label>
+                                 <div class="readonly-input">مطور متحمس للتقنيات الحديثة، أعمل على تطوير واجهات المستخدم وتجربة المستخدم. أحب التعلم والعمل الجماعي.</div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Edit Personal Information Section -->
+                <div class="profile-section" id="edit">
+                    <div class="section-header">
+                        <h3>تعديل المعلومات الشخصية</h3>
+                        <p>تحديث معلوماتك الشخصية</p>
+                    </div>
+                    <div class="profile-form">
+                                                 <div class="form-section">
+                             <h4>المعلومات الأساسية</h4>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label for="firstName">الاسم الأول</label>
+                                     <input type="text" id="firstName" value="أحمد">
+                                 </div>
+                                 <div class="form-group">
+                                     <label for="lastName">الاسم الأخير</label>
+                                     <input type="text" id="lastName" value="محمد">
+                                 </div>
+                             </div>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label for="email">البريد الإلكتروني</label>
+                                     <input type="email" id="email" value="ahmed@example.com">
+                                 </div>
+                                 <div class="form-group">
+                                     <label for="phone">رقم الهاتف</label>
+                                     <input type="tel" id="phone" value="+966 50 123 4567">
+                                 </div>
+                             </div>
+                             <div class="form-group">
+                                 <label for="birthDate">التاريخ الميلادي</label>
+                                 <input type="date" id="birthDate" value="1998-03-15">
+                             </div>
+                         </div>
+
+                                                 <div class="form-section">
+                             <h4>المعلومات المهنية</h4>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label for="title">المسمى الوظيفي</label>
+                                     <input type="text" id="title" value="مطور واجهات المستخدم">
+                                 </div>
+                                 <div class="form-group">
+                                     <label for="department">القسم</label>
+                                     <input type="text" id="department" value="تطوير البرمجيات">
+                                 </div>
+                             </div>
+                             <div class="form-row">
+                                 <div class="form-group">
+                                     <label for="city">المدينة</label>
+                                     <input type="text" id="city" value="الرياض، المملكة العربية السعودية">
+                                 </div>
+                                 <div class="form-group">
+                                     <label for="education">المؤهل العلمي</label>
+                                     <input type="text" id="education" value="بكالوريوس علوم الحاسب">
+                                 </div>
+                             </div>
+                             <div class="form-group">
+                                 <label for="bio">نبذة شخصية</label>
+                                 <textarea id="bio" rows="4">مطور متحمس للتقنيات الحديثة، أعمل على تطوير واجهات المستخدم وتجربة المستخدم. أحب التعلم والعمل الجماعي.</textarea>
+                             </div>
+                         </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary">حفظ التغييرات</button>
+                            <button class="btn btn-secondary">إلغاء</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Change Password Section -->
+                <div class="profile-section" id="password">
+                    <div class="section-header">
+                        <h3>تغيير كلمة المرور</h3>
+                        <p>تحديث كلمة المرور الخاصة بك</p>
+                    </div>
+                    <div class="password-form">
+                        <div class="form-group">
+                            <label for="currentPassword">كلمة المرور الحالية</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية">
+                                <button type="button" class="password-toggle" data-target="currentPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">كلمة المرور الجديدة</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+                                <button type="button" class="password-toggle" data-target="newPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور الجديدة">
+                                <button type="button" class="password-toggle" data-target="confirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="password-requirements">
+                            <h4>متطلبات كلمة المرور:</h4>
+                            <ul>
+                                <li>يجب أن تحتوي على 8 أحرف على الأقل</li>
+                                <li>يجب أن تحتوي على حرف كبير وحرف صغير</li>
+                                <li>يجب أن تحتوي على رقم واحد على الأقل</li>
+                                <li>يجب أن تحتوي على رمز خاص (!@#$%^&*)</li>
+                            </ul>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary">تغيير كلمة المرور</button>
+                            <button class="btn btn-secondary" id="forgotPasswordBtn">نسيت كلمة المرور؟</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings Section -->
+                <div class="profile-section" id="settings">
+                    <div class="section-header">
+                        <h3>إعدادات الحساب</h3>
+                        <p>إدارة إعدادات حسابك</p>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <h4>إعدادات الإشعارات</h4>
+                                <p>تحكم في الإشعارات التي تستلمها</p>
+                            </div>
+                            <div class="setting-options">
+                                <div class="setting-option">
+                                    <span>إشعارات البريد الإلكتروني</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>إشعارات المهام</span>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>إشعارات المشاريع</span>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <div class="setting-header">
+                                <h4>إعدادات الواجهة</h4>
+                                <p>تخصيص مظهر التطبيق</p>
+                            </div>
+                            <div class="setting-options">
+                                <div class="setting-option">
+                                    <span>الوضع المظلم</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="darkMode">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-option">
+                                    <span>اللغة</span>
+                                    <select class="language-select">
+                                        <option value="ar" selected>العربية</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security Section -->
+                <div class="profile-section" id="privacy">
+                    <div class="section-header">
+                        <h3>الخصوصية والأمان</h3>
+                        <p>إدارة إعدادات الخصوصية والأمان</p>
+                    </div>
+                    <div class="privacy-settings">
+                        <div class="privacy-card">
+                            <div class="privacy-header">
+                                <h4>المصادقة الثنائية</h4>
+                                <p>تفعيل المصادقة الثنائية لحماية حسابك بشكل أفضل</p>
+                            </div>
+                            <div class="privacy-actions">
+                                <button class="btn btn-primary">تفعيل المصادقة الثنائية</button>
+                            </div>
+                        </div>
+
+                        <div class="privacy-card">
+                            <div class="privacy-header">
+                                <h4>جلسات تسجيل الدخول</h4>
+                                <p>إدارة جلسات تسجيل الدخول النشطة</p>
+                            </div>
+                            <div class="sessions-list">
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <h5>Chrome - Windows</h5>
+                                        <p>آخر نشاط: منذ 5 دقائق</p>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm">إنهاء الجلسة</button>
+                                </div>
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <h5>Firefox - Mac</h5>
+                                        <p>آخر نشاط: منذ ساعة</p>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm">إنهاء الجلسة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>نسيت كلمة المرور</h3>
+                <button class="modal-close" id="closeForgotPasswordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="forgot-password-step active" id="emailStep">
+                    <p>أدخل بريدك الإلكتروني لإرسال رمز التحقق</p>
+                    <div class="form-group">
+                        <label for="forgotEmail">البريد الإلكتروني</label>
+                        <input type="email" id="forgotEmail" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="sendVerificationBtn">إرسال رمز التحقق</button>
+                        <button class="btn btn-secondary" id="cancelForgotBtn">إلغاء</button>
+                    </div>
+                </div>
+                
+                <div class="forgot-password-step" id="verificationStep">
+                    <div class="verification-message">
+                        <p>تم إرسال الرمز إلى:</p>
+                        <p class="verification-email" id="verificationEmail"></p>
+                    </div>
+                    <div class="verification-code">
+                        <input type="text" maxlength="1" class="code-input" data-index="0">
+                        <input type="text" maxlength="1" class="code-input" data-index="1">
+                        <input type="text" maxlength="1" class="code-input" data-index="2">
+                        <input type="text" maxlength="1" class="code-input" data-index="3">
+                        <input type="text" maxlength="1" class="code-input" data-index="4">
+                        <input type="text" maxlength="1" class="code-input" data-index="5">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="verifyCodeBtn">تحقق من الرمز</button>
+                        <button class="btn btn-secondary" id="resendCodeBtn">إعادة إرسال الرمز</button>
+                    </div>
+                </div>
+                
+                <div class="forgot-password-step" id="newPasswordStep">
+                    <p>أدخل كلمة المرور الجديدة</p>
+                    <div class="form-group">
+                        <label for="newForgotPassword">كلمة المرور الجديدة</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="newForgotPassword" placeholder="أدخل كلمة المرور الجديدة">
+                            <button type="button" class="password-toggle" data-target="newForgotPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmForgotPassword">تأكيد كلمة المرور</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmForgotPassword" placeholder="أعد إدخال كلمة المرور الجديدة">
+                            <button type="button" class="password-toggle" data-target="confirmForgotPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="resetPasswordBtn">إعادة تعيين كلمة المرور</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for avatar upload -->
+    <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+
+    <!-- Avatar View Modal -->
+    <div class="modal" id="avatarViewModal">
+        <div class="modal-content avatar-view-modal">
+            <div class="modal-header">
+                <h3>عرض الصورة الشخصية</h3>
+                <button class="modal-close" id="closeAvatarViewModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-view-container">
+                    <img id="avatarViewImage" src="" alt="الصورة الشخصية">
+                </div>
+                <div class="avatar-view-actions">
+                    <button class="btn btn-primary" id="downloadAvatarBtn">
+                        <i class="fas fa-download"></i>
+                        تحميل الصورة
+                    </button>
+                    <button class="btn btn-secondary" id="closeAvatarViewBtn">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

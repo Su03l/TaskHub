@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - TaskHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-tasks"></i>
+                <span>TaskHub</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active">
+                    <a href="dashboard.html" class="nav-link" data-title="لوحة التحكم">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="projects.html" class="nav-link" data-title="المشاريع">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>المشاريع</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tasks.html" class="nav-link" data-title="المهام">
+                        <i class="fas fa-tasks"></i>
+                        <span>المهام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link" data-title="التقويم">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>التقويم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link" data-title="الفريق">
+                        <i class="fas fa-users"></i>
+                        <span>الفريق</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="files.html" class="nav-link" data-title="الملفات">
+                        <i class="fas fa-file-upload"></i>
+                        <span>الملفات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="discussions.html" class="nav-link" data-title="النقاشات">
+                        <i class="fas fa-comments"></i>
+                        <span>النقاشات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link" data-title="التقارير">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40" alt="صورة المستخدم" id="userAvatar">
+                </div>
+                <div class="user-details">
+                    <h4 id="userName">أحمد محمد</h4>
+                    <p id="userRole">طالب</p>
+                </div>
+                <div class="user-dropdown">
+                    <button class="btn-icon dropdown-toggle" id="userDropdownToggle" title="خيارات المستخدم">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            الملف الشخصي
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1>لوحة التحكم</h1>
+                    <p>مرحباً بك في TaskHub</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="btn-icon" id="notificationsBtn" title="الإشعارات">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-icon" id="themeToggle" title="تغيير المظهر">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>5</h3>
+                        <p>المشاريع النشطة</p>
+                    </div>
+                    <div class="stat-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>المهام المكتملة</p>
+                    </div>
+                    <div class="stat-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>7</h3>
+                        <p>المهام المتأخرة</p>
+                    </div>
+                    <div class="stat-trend negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>أعضاء الفريق</p>
+                    </div>
+                    <div class="stat-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Projects -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>المشاريع الحديثة</h2>
+                    <a href="projects.html" class="btn btn-outline">عرض الكل</a>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>مشروع التخرج - تطبيق إدارة المهام</h3>
+                            <span class="project-status active">نشط</span>
+                        </div>
+                        <p>تطوير تطبيق ويب لإدارة المهام والمشاريع الطلابية</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span>75% مكتمل</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-team">
+                                <div class="team-avatars">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                </div>
+                                <span>4 أعضاء</span>
+                            </div>
+                            <div class="project-deadline">
+                                <i class="fas fa-calendar"></i>
+                                <span>15 ديسمبر 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>بحث علمي - الذكاء الاصطناعي</h3>
+                            <span class="project-status pending">قيد المراجعة</span>
+                        </div>
+                        <p>دراسة تطبيق الذكاء الاصطناعي في التعليم</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <span>45% مكتمل</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-team">
+                                <div class="team-avatars">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                </div>
+                                <span>2 أعضاء</span>
+                            </div>
+                            <div class="project-deadline">
+                                <i class="fas fa-calendar"></i>
+                                <span>20 يناير 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>عرض تقديمي - ريادة الأعمال</h3>
+                            <span class="project-status completed">مكتمل</span>
+                        </div>
+                        <p>إعداد عرض تقديمي عن ريادة الأعمال في مجال التكنولوجيا</p>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span>100% مكتمل</span>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-team">
+                                <div class="team-avatars">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                    <img src="https://via.placeholder.com/30" alt="عضو">
+                                </div>
+                                <span>4 أعضاء</span>
+                            </div>
+                            <div class="project-deadline">
+                                <i class="fas fa-calendar"></i>
+                                <span>10 نوفمبر 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Tasks & Activity -->
+            <div class="dashboard-row">
+                <!-- Recent Tasks -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>المهام الحديثة</h2>
+                        <a href="tasks.html" class="btn btn-outline">عرض الكل</a>
+                    </div>
+                    <div class="tasks-list">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task1">
+                                <label for="task1"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>تصميم واجهة المستخدم</h4>
+                                <p>مشروع التخرج - تطبيق إدارة المهام</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="task-priority high">عالية</span>
+                                <span class="task-deadline">غداً</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task2" checked>
+                                <label for="task2"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>جمع البيانات البحثية</h4>
+                                <p>بحث علمي - الذكاء الاصطناعي</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="task-priority medium">متوسطة</span>
+                                <span class="task-deadline">اليوم</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task3">
+                                <label for="task3"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>كتابة التقرير النهائي</h4>
+                                <p>مشروع التخرج - تطبيق إدارة المهام</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="task-priority low">منخفضة</span>
+                                <span class="task-deadline">الأسبوع القادم</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task4">
+                                <label for="task4"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>مراجعة الكود البرمجي</h4>
+                                <p>مشروع التخرج - تطبيق إدارة المهام</p>
+                            </div>
+                            <div class="task-meta">
+                                <span class="task-priority high">عالية</span>
+                                <span class="task-deadline">بعد 3 أيام</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>النشاطات الحديثة</h2>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>تم إنشاء مهمة جديدة</h4>
+                                <p>تصميم واجهة المستخدم</p>
+                                <span class="activity-time">منذ ساعتين</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>تم إكمال مهمة</h4>
+                                <p>جمع البيانات البحثية</p>
+                                <span class="activity-time">منذ 4 ساعات</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>تعليق جديد</h4>
+                                <p>أحمد محمد علق على "تصميم واجهة المستخدم"</p>
+                                <span class="activity-time">منذ 6 ساعات</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>تم رفع ملف</h4>
+                                <p>documentation.pdf</p>
+                                <span class="activity-time">منذ يوم</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>عضو جديد انضم</h4>
+                                <p>سارة أحمد انضمت إلى المشروع</p>
+                                <span class="activity-time">منذ يومين</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <div class="notifications-header">
+            <h3>الإشعارات</h3>
+            <button class="btn-icon" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <div class="notification-item unread">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>مهمة جديدة</h4>
+                    <p>تم تعيين مهمة جديدة لك: "تصميم واجهة المستخدم"</p>
+                    <span class="notification-time">منذ 5 دقائق</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>موعد نهائي قريب</h4>
+                    <p>المهمة "كتابة التقرير" تنتهي غداً</p>
+                    <span class="notification-time">منذ ساعة</span>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon">
+                    <i class="fas fa-comment"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>تعليق جديد</h4>
+                    <p>أحمد محمد علق على مهمتك</p>
+                    <span class="notification-time">منذ 3 ساعات</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html> 

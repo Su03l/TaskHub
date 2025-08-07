@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملفات - TaskHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/files.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-tasks"></i>
+                <span>TaskHub</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link" data-title="الرئيسية">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="projects.html" class="nav-link" data-title="المشاريع">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>المشاريع</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tasks.html" class="nav-link" data-title="المهام">
+                        <i class="fas fa-tasks"></i>
+                        <span>المهام</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="calendar.html" class="nav-link" data-title="التقويم">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>التقويم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="team.html" class="nav-link" data-title="الفريق">
+                        <i class="fas fa-users"></i>
+                        <span>الفريق</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="files.html" class="nav-link" data-title="الملفات">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الملفات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="discussions.html" class="nav-link" data-title="النقاشات">
+                        <i class="fas fa-comments"></i>
+                        <span>النقاشات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link" data-title="التقارير">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+                <div class="user-details">
+                    <h4>أحمد محمد</h4>
+                    <p>طالب</p>
+                </div>
+                <div class="user-dropdown">
+                    <button class="btn-icon dropdown-toggle" id="userDropdownToggle" title="خيارات المستخدم">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdownMenu">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            الملف الشخصي
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1>الملفات</h1>
+                    <p>إدارة وتنظيم ملفات المشروع</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" title="الإشعارات">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="btn btn-primary" id="uploadFileBtn">
+                    <i class="fas fa-upload"></i>
+                    رفع ملف
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Files Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24</h3>
+                        <p>إجمالي الملفات</p>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-folder"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>8</h3>
+                        <p>المجلدات</p>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>156 MB</h3>
+                        <p>المساحة المستخدمة</p>
+                        <div class="stat-trend negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-5%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>12</h3>
+                        <p>ملفات حديثة</p>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Files Filters -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>الملفات</h2>
+                    <div class="files-filters">
+                        <div class="filter-group">
+                            <button class="filter-btn active" data-filter="all">جميع الملفات</button>
+                            <button class="filter-btn" data-filter="documents">المستندات</button>
+                            <button class="filter-btn" data-filter="images">الصور</button>
+                            <button class="filter-btn" data-filter="code">الكود</button>
+                            <button class="filter-btn" data-filter="other">أخرى</button>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="البحث في الملفات...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files Grid -->
+                <div class="files-grid">
+                    <!-- File Item 1 -->
+                    <div class="file-item" data-type="documents">
+                        <div class="file-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>مشروع التخرج.pdf</h3>
+                            <p>مستند PDF</p>
+                            <div class="file-meta">
+                                <span class="file-size">2.5 MB</span>
+                                <span class="file-date">منذ يومين</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 2 -->
+                    <div class="file-item" data-type="code">
+                        <div class="file-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>index.html</h3>
+                            <p>ملف HTML</p>
+                            <div class="file-meta">
+                                <span class="file-size">15 KB</span>
+                                <span class="file-date">منذ 3 ساعات</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 3 -->
+                    <div class="file-item" data-type="images">
+                        <div class="file-icon">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>تصميم الواجهة.png</h3>
+                            <p>صورة PNG</p>
+                            <div class="file-meta">
+                                <span class="file-size">1.2 MB</span>
+                                <span class="file-date">منذ يوم</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 4 -->
+                    <div class="file-item" data-type="code">
+                        <div class="file-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>style.css</h3>
+                            <p>ملف CSS</p>
+                            <div class="file-meta">
+                                <span class="file-size">8 KB</span>
+                                <span class="file-date">منذ 5 ساعات</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 5 -->
+                    <div class="file-item" data-type="documents">
+                        <div class="file-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>التقرير النهائي.docx</h3>
+                            <p>مستند Word</p>
+                            <div class="file-meta">
+                                <span class="file-size">850 KB</span>
+                                <span class="file-date">منذ أسبوع</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 6 -->
+                    <div class="file-item" data-type="code">
+                        <div class="file-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>script.js</h3>
+                            <p>ملف JavaScript</p>
+                            <div class="file-meta">
+                                <span class="file-size">25 KB</span>
+                                <span class="file-date">منذ ساعتين</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 7 -->
+                    <div class="file-item" data-type="other">
+                        <div class="file-icon">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>مشروع كامل.zip</h3>
+                            <p>ملف مضغوط</p>
+                            <div class="file-meta">
+                                <span class="file-size">45 MB</span>
+                                <span class="file-date">منذ 3 أيام</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Item 8 -->
+                    <div class="file-item" data-type="images">
+                        <div class="file-icon">
+                            <i class="fas fa-file-image"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>شعار المشروع.jpg</h3>
+                            <p>صورة JPG</p>
+                            <div class="file-meta">
+                                <span class="file-size">320 KB</span>
+                                <span class="file-date">منذ 4 أيام</span>
+                            </div>
+                        </div>
+                        <div class="file-actions">
+                            <button class="action-btn" title="تحميل">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="action-btn" title="مشاركة">
+                                <i class="fas fa-share"></i>
+                            </button>
+                            <button class="action-btn" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload File Modal -->
+    <div class="modal" id="uploadFileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>رفع ملف جديد</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="uploadFileForm">
+                <div class="file-upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>اسحب الملفات هنا أو اضغط للاختيار</h3>
+                    <p>يمكنك رفع ملفات بحجم أقصى 50 ميجابايت</p>
+                    <input type="file" id="fileInput" name="fileInput" multiple>
+                    <button type="button" class="btn btn-secondary" id="selectFiles">اختيار الملفات</button>
+                </div>
+                <div class="selected-files" id="selectedFiles">
+                    <!-- Selected files will be displayed here -->
+                </div>
+                <div class="form-group">
+                    <label for="fileProject">المشروع (اختياري)</label>
+                    <select id="fileProject" name="fileProject">
+                        <option value="">بدون مشروع</option>
+                        <option value="library">نظام إدارة المكتبة</option>
+                        <option value="mobile">تطبيق الموبايل التعليمي</option>
+                        <option value="ecommerce">موقع التجارة الإلكترونية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fileDescription">وصف الملف (اختياري)</label>
+                    <textarea id="fileDescription" name="fileDescription" rows="3" placeholder="أضف وصفاً للملف..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelUpload">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">رفع الملفات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/files.js"></script>
+</body>
+</html>
